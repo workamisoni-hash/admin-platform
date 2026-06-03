@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="220" height="50">
+  <defs>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef5924" />
+      <stop offset="100%" stop-color="#ff7a45" />
+    </linearGradient>
+    <linearGradient id="darkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#374151" />
+    </linearGradient>
+  </defs>
+
+  <!-- Logo Icon -->
+  <g transform="translate(10, 5)">
+    <!-- Orange chevron shape -->
+    <path d="M 0 5 L 28 5 L 38 20 L 28 35 L 0 35 L 10 20 Z" fill="url(#orangeGrad)" />
+    <!-- Dark grey inner chevron -->
+    <path d="M 6 10 L 24 10 L 31 20 L 24 30 L 6 30 L 13 20 Z" fill="url(#darkGrad)" />
+    <!-- White core accent line -->
+    <path d="M 12 18 L 22 18 L 19 22 L 9 22 Z" fill="#ffffff" opacity="0.9" />
+  </g>
+  
+  <!-- Text "CRUDEX" -->
+  <text x="60" y="31" font-family="'Outfit', 'Inter', 'Montserrat', sans-serif" font-weight="900" font-size="28" font-style="italic" fill="#111827" letter-spacing="-0.5">
+    CRUDEX
+  </text>
+  
+  <!-- Tagline "CONTROLS" -->
+  <text x="60" y="43" font-family="'Inter', sans-serif" font-weight="700" font-size="9.5" letter-spacing="4.5" fill="#ef5924">
+    CONTROLS
+  </text>
+</svg>

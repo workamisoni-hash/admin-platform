@@ -1,0 +1,1080 @@
+/* e:\MERN\leons group\leons group\admin-platform\src\styles\site-premium.css */
+
+/* Global Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay modifiers */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+
+/* Premium Card Designs */
+.premium-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.premium-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border-color: rgba(var(--sp-rgb, 0, 0, 0), 0.15);
+}
+
+/* Glassmorphism Dark & Light */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+.glass-card-dark {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-dark:hover {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+}
+
+/* Custom Interactive Hover Effects */
+.hover-glow {
+  position: relative;
+  overflow: hidden;
+}
+.hover-glow::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: skewX(-25deg);
+  transition: none;
+}
+.hover-glow:hover::after {
+  left: 150%;
+  transition: left 0.8s ease-in-out;
+}
+
+/* Infinite Scrolling Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+}
+
+.marquee-content {
+  display: flex;
+  gap: 3rem;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+/* Floating Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.anim-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--sp) 0%, var(--sa) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+/* Image Hover Zoom Container */
+.img-zoom-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.img-zoom-container img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom-container:hover img {
+  transform: scale(1.08);
+}
+
+/* Hero Section Overlay styling */
+.hero-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.75) 100%);
+  z-index: 1;
+}
+
+/* Accent Line details */
+.accent-line {
+  height: 4px;
+  width: 60px;
+  background: var(--sa);
+  border-radius: 2px;
+  margin: 16px auto;
+}
+
+.accent-line-left {
+  height: 4px;
+  width: 60px;
+  background: var(--sa);
+  border-radius: 2px;
+  margin: 16px 0;
+}
+
+/* Custom Accordion Styling */
+.custom-accordion-item {
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  background: #ffffff;
+  border-radius: 12px !important;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.custom-accordion-item:hover {
+  border-color: rgba(var(--sp-rgb, 0, 0, 0), 0.1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+/* Stats Counter Ring */
+.stat-box {
+  padding: 30px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+.stat-box:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--sa);
+  transform: translateY(-3px);
+}
+
+/* Crudex Controls Contact Page Custom Styling */
+.contact-block input,
+.contact-block textarea,
+.contact-block select {
+  width: 100%;
+  color: #060606 !important;
+  background: #f9f9f9 !important;
+  font-size: 15px !important;
+  padding: 14px !important;
+  border: 1px solid #eee !important;
+  outline: none !important;
+  margin-bottom: 16px !important;
+  border-radius: 4px !important;
+  height: auto;
+}
+
+.contact-block textarea {
+  height: 120px !important;
+}
+
+.contact-block input:focus,
+.contact-block textarea:focus,
+.contact-block select:focus {
+  border: 1px solid #f9580e !important;
+  box-shadow: none !important;
+}
+
+.contact-block button[type="submit"] {
+  background: #f9580e !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 12px 30px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  border-radius: 4px !important;
+  transition: 0.3s all !important;
+  cursor: pointer !important;
+}
+
+.contact-block button[type="submit"]:hover {
+  background: #222222 !important;
+}
+
+.contact-block .form-label {
+  display: none !important;
+}
+
+.contact-block .signin-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .contact-block .signin-form {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+  .contact-block .signin-form > div {
+    margin-bottom: 0 !important;
+  }
+  .contact-block .signin-form > div:has(textarea) {
+    grid-column: span 2 !important;
+  }
+  .contact-block .signin-form > button[type="submit"] {
+    grid-column: span 2 !important;
+    margin-top: 8px !important;
+  }
+}
+
+/* Inner Banner styling for Crudex Controls */
+.inner-banner {
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url(/images/crudex-hero.png) no-repeat center !important;
+  background-size: cover !important;
+  min-height: 180px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+
+.inner-banner .w3l-breadcrumb {
+  width: 100% !important;
+  padding: 40px 0 !important;
+}
+
+.inner-banner .breadcrumbs-custom-path li {
+  font-size: 15px !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.inner-banner .breadcrumbs-custom-path a {
+  transition: color 0.25s !important;
+}
+
+.inner-banner .breadcrumbs-custom-path a:hover {
+  color: #f9580e !important;
+}
+
+/* Crudex Controls Premium Styling Overrides (Indust Style) */
+.crudex-controls-site {
+  background-color: #f3f6fa !important;
+  color: #1f2937;
+}
+
+/* Slant Diagonal Clip Paths */
+.crudex-slant-bl {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 35px 100%, 0 calc(100% - 35px)) !important;
+}
+
+.crudex-slant-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 35px), calc(100% - 35px) 100%, 0 100%) !important;
+}
+
+.crudex-slant-tl {
+  clip-path: polygon(35px 0, 100% 0, 100% 100%, 0 100%, 0 35px) !important;
+}
+
+.crudex-slant-tr {
+  clip-path: polygon(0 0, calc(100% - 35px) 0, 100% 35px, 100% 100%, 0 100%) !important;
+}
+
+/* Premium Card Styles */
+.crudex-premium-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(17, 35, 71, 0.05) !important;
+  box-shadow: 0 4px 20px rgba(17, 35, 71, 0.02) !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.crudex-premium-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 20px 40px rgba(17, 35, 71, 0.07) !important;
+  border-color: rgba(249, 88, 14, 0.2) !important;
+}
+
+/* Hero Section override */
+.crudex-hero-section {
+  background-color: #112347 !important;
+  color: #ffffff !important;
+  position: relative;
+  padding-top: 140px !important;
+  padding-bottom: 160px !important; /* Leave room for overlapping cards */
+}
+
+.crudex-hero-section h1 {
+  color: #ffffff !important;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.crudex-hero-section .lead {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.crudex-hero-section .site-btn-outline {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.crudex-hero-section .site-btn-outline:hover {
+  background-color: #ffffff !important;
+  color: #112347 !important;
+  border-color: #ffffff !important;
+}
+
+.crudex-hero-section .accent-line-left {
+  background: #f9580e !important;
+  width: 60px;
+  height: 4px;
+}
+
+/* Overlapping cards container */
+.crudex-overlapping-cards {
+  margin-top: -120px !important;
+  position: relative;
+  z-index: 10;
+}
+
+/* Promoter & Stats Box */
+.crudex-stats-promoter-box {
+  background: #112347 !important;
+  color: #ffffff !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.crudex-stats-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  height: 80px;
+}
+
+@media (max-width: 767px) {
+  .crudex-stats-divider {
+    display: none !important;
+  }
+}
+
+/* Services card details */
+.crudex-vertical-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.crudex-vertical-card .icon-holder {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.crudex-vertical-card .divider-line {
+  height: 3px;
+  width: 40px;
+  margin: 15px 0 20px 0;
+}
+
+/* Colors for vertical indicators */
+.crudex-border-orange {
+  border-top: 4px solid #f9580e !important;
+}
+.crudex-bg-orange {
+  background-color: #f9580e !important;
+}
+.crudex-text-orange {
+  color: #f9580e !important;
+}
+
+.crudex-border-green {
+  border-top: 4px solid #22c55e !important;
+}
+.crudex-bg-green {
+  background-color: #22c55e !important;
+}
+.crudex-text-green {
+  color: #22c55e !important;
+}
+
+.crudex-border-dark {
+  border-top: 4px solid #112347 !important;
+}
+.crudex-bg-dark {
+  background-color: #112347 !important;
+}
+.crudex-text-dark {
+  color: #112347 !important;
+}
+
+/* Expertise About Block */
+.crudex-expertise-navy-box {
+  background-color: #112347 !important;
+  color: #ffffff !important;
+  padding: 60px 48px !important;
+}
+
+.crudex-expertise-navy-box h2 {
+  color: #ffffff !important;
+}
+
+.crudex-expertise-navy-box .accent-line-left {
+  background-color: #f9580e !important;
+}
+
+.crudex-expertise-navy-box .text-muted {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.crudex-expertise-navy-box p {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Three Columns Strengths */
+.crudex-strength-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid #112347;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #112347;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Strategy CTA Card */
+.crudex-strategy-cta {
+  background: #ffffff !important;
+  border: 1px solid rgba(17, 35, 71, 0.06) !important;
+  box-shadow: 0 4px 30px rgba(17, 35, 71, 0.03) !important;
+  padding: 30px 40px !important;
+  border-radius: 0px !important;
+}
+
+/* Form Input sleek styling */
+.crudex-controls-site .contact-block input,
+.crudex-controls-site .contact-block textarea,
+.crudex-controls-site .contact-block select {
+  background-color: #f0f4f8 !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #111827 !important;
+  border-radius: 0px !important;
+  font-weight: 500 !important;
+}
+
+.crudex-controls-site .contact-block input:focus,
+.crudex-controls-site .contact-block textarea:focus {
+  border-color: #f9580e !important;
+  box-shadow: 0 0 0 3px rgba(249, 88, 14, 0.15) !important;
+}
+
+.crudex-controls-site .contact-block button[type="submit"] {
+  background: #112347 !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: 0px !important;
+  padding: 12px 36px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px;
+}
+
+.crudex-controls-site .contact-block button[type="submit"]:hover {
+  background: #f9580e !important;
+}
+
+/* Header & footer styles */
+.crudex-controls-site header {
+  border-bottom: 1px solid rgba(17, 35, 71, 0.06) !important;
+  box-shadow: 0 2px 15px rgba(17, 35, 71, 0.03) !important;
+}
+
+.crudex-controls-site footer {
+  background-color: #112347 !important;
+  color: #9ca3af !important;
+}
+
+.crudex-controls-site footer h6 {
+  color: #ffffff !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.crudex-controls-site footer a {
+  color: #9ca3af !important;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.crudex-controls-site footer a:hover {
+  color: #f9580e !important;
+}
+
+/* Crudex Single Page Premium Layout CSS Extensions */
+
+/* Hero Stats Row */
+.crudex-hero-stats-row {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+}
+.crudex-hero-stat-col {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.crudex-hero-stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #f9580e;
+  line-height: 1;
+}
+.crudex-hero-stat-label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+/* Play Overlay Card on Hero Image */
+.crudex-hero-image-wrapper {
+  position: relative;
+}
+.crudex-hero-play-overlay {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+.crudex-hero-play-overlay:hover {
+  transform: translateY(-3px);
+  background: #ffffff;
+}
+.crudex-hero-play-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f9580e;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.crudex-hero-play-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: #112347;
+  letter-spacing: 0.5px;
+}
+
+/* Star ratings & satisfaction box */
+.crudex-satisfaction-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(17, 35, 71, 0.05);
+  border: 1px solid rgba(17, 35, 71, 0.03);
+}
+.crudex-stars-row {
+  color: #f9580e;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.crudex-satisfaction-value {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #112347;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+.crudex-satisfaction-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #656d77;
+}
+
+/* Vision & Mission Cards */
+.crudex-vision-mission-row {
+  margin-top: 3rem;
+}
+.crudex-vision-mission-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 35, 71, 0.05);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(17, 35, 71, 0.02);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+.crudex-vision-mission-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(17, 35, 71, 0.06);
+}
+.crudex-vm-card-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #112347;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.crudex-vm-card-text {
+  font-size: 0.9rem;
+  color: #656d77;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Services section specific style overrides */
+.crudex-service-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-top-width: 4px;
+  border-radius: 0px;
+  padding: 2rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+.crudex-service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(17,35,71,0.08);
+}
+.crudex-service-card.border-orange {
+  border-top-color: #f9580e;
+}
+.crudex-service-card.border-green {
+  border-top-color: #22c55e;
+}
+.crudex-service-card.border-dark {
+  border-top-color: #112347;
+}
+.crudex-card-divider {
+  height: 2px;
+  width: 30px;
+  margin-bottom: 1.25rem;
+}
+
+/* Comprehensive Solutions Custom Banner */
+.crudex-solutions-banner {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  width: 100%;
+  text-align: left;
+}
+.crudex-solutions-banner-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #112347;
+  margin: 0;
+}
+
+/* Software section styling */
+.crudex-software-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+  text-align: left;
+}
+.crudex-software-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+/* Case Studies 2x2 grid */
+.crudex-case-study-card {
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0px;
+  overflow: hidden;
+  height: 240px;
+  text-align: left;
+  transition: all 0.35s ease;
+}
+.crudex-case-study-card:hover {
+  box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+.crudex-case-study-img {
+  width: 45%;
+  height: 100%;
+  object-fit: cover;
+}
+.crudex-case-study-body {
+  width: 55%;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.crudex-case-study-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f9580e;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.crudex-case-study-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #112347;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+.crudex-case-study-text {
+  font-size: 0.8rem;
+  color: #656d77;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .crudex-case-study-card {
+    flex-direction: column;
+    height: auto;
+  }
+  .crudex-case-study-img {
+    width: 100%;
+    height: 180px;
+  }
+  .crudex-case-study-body {
+    width: 100%;
+    padding: 1.5rem;
+  }
+}
+
+/* Slanted Night Factory Let's Build Block */
+.crudex-let-build-section {
+  background: #090d16;
+  color: #ffffff;
+  padding: 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+.crudex-let-build-wrapper {
+  display: flex;
+  min-height: 380px;
+  align-items: stretch;
+}
+.crudex-let-build-text-col {
+  width: 50%;
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  z-index: 2;
+  position: relative;
+  background: #090d16;
+}
+.crudex-let-build-img-col {
+  width: 50%;
+  position: relative;
+  z-index: 1;
+}
+.crudex-let-build-img-col::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -40px;
+  bottom: 0;
+  width: 80px;
+  background: #090d16;
+  transform: skewX(-12deg);
+  z-index: 2;
+}
+.crudex-let-build-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 991px) {
+  .crudex-let-build-wrapper {
+    flex-direction: column;
+  }
+  .crudex-let-build-text-col {
+    width: 100%;
+    padding: 4rem 2rem;
+  }
+  .crudex-let-build-img-col {
+    width: 100%;
+    height: 250px;
+  }
+  .crudex-let-build-img-col::before {
+    display: none;
+  }
+}
+
+/* Testimonials quoting center layout */
+.crudex-testimonial-img-col {
+  height: 100%;
+  min-height: 320px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.crudex-testimonial-center-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.crudex-testimonial-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(249, 88, 14, 0.9);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 10px 25px rgba(249, 88, 14, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 5;
+}
+.crudex-testimonial-play-btn:hover {
+  background: #f9580e;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Split FAQ Section Layout */
+.crudex-faq-img-col {
+  height: 100%;
+  min-height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.crudex-faq-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Blog header row */
+.crudex-blog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 1.25rem;
+  margin-bottom: 3rem;
+  text-align: left;
+}
+.crudex-blog-header-title {
+  margin: 0;
+}
+.crudex-blog-header-btn {
+  flex-shrink: 0;
+}
+
+/* Sleek scroll behavior */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px; /* Offset for sticky header */
+}
+
+/* Crudex Premium Video Hero Section */
+.crudex-hero-video-container {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  background-color: #112347; /* Fallback brand color */
+  padding: 140px 0 80px 0;
+}
+
+.crudex-hero-video-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%) scale(1.02);
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+  animation: crudexZoomFade 25s infinite alternate ease-in-out;
+}
+
+.crudex-hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(17, 35, 71, 0.85) 0%, rgba(9, 13, 22, 0.75) 100%);
+  z-index: 2;
+}
+
+.crudex-hero-video-content {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  max-width: 850px;
+  width: 100%;
+}
+
+.crudex-hero-video-content h1 {
+  font-family: var(--sf);
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.crudex-hero-video-content p.lead {
+  font-family: var(--body-font, 'Inter', sans-serif);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.crudex-hero-video-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.crudex-hero-video-stat-card {
+  flex: 1 1 180px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 1.25rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.crudex-hero-video-stat-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.crudex-hero-video-stat-val {
+  display: block;
+  font-family: var(--sf);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.crudex-hero-video-stat-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@keyframes crudexZoomFade {
+  0% {
+    transform: translate(-50%, -50%) scale(1.02);
+    filter: brightness(0.9);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.10);
+    filter: brightness(1.1);
+  }
+}
+
+/* Crudex Topbar Links Styling */
+.crudex-topbar-link {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.crudex-topbar-link:hover {
+  color: #f9580e !important;
+}

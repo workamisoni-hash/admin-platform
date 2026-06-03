@@ -1,0 +1,857 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  plan      String   @default("free")
+  status    String   @default("active")
+  metadata  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  websites  Website[]
+  users     User[]
+  roles     Role[]
+  media     MediaAsset[]
+  settings  Setting[]
+  activityLogs ActivityLog[]
+  auditLogs    AuditLog[]
+  notifications Notification[]
+  notificationRules NotificationRule[]
+  notificationTemplates NotificationTemplate[]
+
+  @@map("tenants")
+}
+
+model Website {
+  id           String   @id @default(cuid())
+  tenantId     String
+  name         String
+  slug         String
+  businessType String?
+  logo         String?
+  favicon      String?
+  theme        String   @default("default")
+  status       String   @default("active")
+  createdBy    String?
+  updatedBy    String?
+  metadata     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+
+  tenant        Tenant   @relation(fields: [tenantId], references: [id])
+  modules       WebsiteModule[]
+  domains       Domain[]
+  pages         Page[]
+  menus         Menu[]
+  forms         Form[]
+  leads         Lead[]
+  products      Product[]
+  services      Service[]
+  blogs         Blog[]
+  media         MediaAsset[]
+  seoSettings   SeoSetting[]
+  redirectRules RedirectRule[]
+  analytics     AnalyticsVisitor[]
+  analyticsSessions AnalyticsSession[]
+  analyticsEvents   AnalyticsEvent[]
+  jobs          Job[]
+  branding      WebsiteBranding?
+  videoAssets   VideoAsset[]
+  layouts       PageLayout[]
+
+  @@unique([tenantId, slug])
+  @@map("websites")
+}
+
+model WebsiteBranding {
+  id              String   @id @default(cuid())
+  websiteId       String   @unique
+  logoUrl         String?
+  logoAlt         String?
+  faviconUrl      String?
+  darkLogoUrl     String?
+  primaryColor    String   @default("#206bc4")
+  secondaryColor  String   @default("#656d77")
+  accentColor     String   @default("#2fb344")
+  fontHeading     String   @default("Inter")
+  fontBody        String   @default("Inter")
+  headerBg        String?
+  footerBg        String?
+  footerText      String?
+  footerCopyright String?
+  socialLinks     String?
+  customCss       String?
+  customJs        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  website         Website  @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+
+  @@map("website_branding")
+}
+
+model VideoAsset {
+  id          String   @id @default(cuid())
+  tenantId    String?
+  websiteId   String
+  title       String
+  type        String   @default("upload")  // upload | youtube | vimeo
+  url         String
+  embedUrl    String?
+  thumbnailUrl String?
+  autoplay    Boolean  @default(false)
+  muted       Boolean  @default(true)
+  loop        Boolean  @default(false)
+  size        Int?
+  mimeType    String?
+  createdBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  website     Website  @relation(fields: [websiteId], references: [id])
+
+  @@map("video_assets")
+}
+
+model WebsiteModule {
+  id        String   @id @default(cuid())
+  websiteId String
+  module    String
+  enabled   Boolean  @default(true)
+  config    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  website   Website  @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+
+  @@unique([websiteId, module])
+  @@map("website_modules")
+}
+
+model Domain {
+  id          String   @id @default(cuid())
+  tenantId    String?
+  websiteId   String
+  domain      String   @unique
+  type        String   @default("domain")
+  status      String   @default("pending")
+  sslStatus   String   @default("unknown")
+  isPrimary   Boolean  @default(false)
+  createdBy   String?
+  updatedBy   String?
+  metadata    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  website     Website  @relation(fields: [websiteId], references: [id])
+  verifications DomainVerification[]
+
+  @@map("domains")
+}
+
+model DomainVerification {
+  id        String   @id @default(cuid())
+  domainId  String
+  type      String
+  record    String?
+  value     String?
+  status    String   @default("pending")
+  checkedAt DateTime?
+  createdAt DateTime @default(now())
+
+  domain    Domain   @relation(fields: [domainId], references: [id], onDelete: Cascade)
+
+  @@map("domain_verifications")
+}
+
+model Page {
+  id          String   @id @default(cuid())
+  tenantId    String?
+  websiteId   String
+  parentId    String?
+  title       String
+  slug        String
+  type        String   @default("page")
+  status      String   @default("draft")
+  publishedAt DateTime?
+  layoutId    String?
+  createdBy   String?
+  updatedBy   String?
+  metadata    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  website     Website  @relation(fields: [websiteId], references: [id])
+  parent      Page?    @relation("PageChildren", fields: [parentId], references: [id])
+  children    Page[]   @relation("PageChildren")
+  layout      PageLayout? @relation(fields: [layoutId], references: [id])
+  sections    PageSection[]
+  versions    PageVersion[]
+  seoSettings SeoSetting[]
+  guestEditLinks GuestEditLink[]
+
+  @@unique([websiteId, slug])
+  @@map("pages")
+}
+
+model PageLayout {
+  id          String   @id @default(cuid())
+  websiteId   String
+  name        String
+  isDefault   Boolean  @default(false)
+  headerData  String?
+  footerData  String?
+  customCss   String?
+  customJs    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  website     Website  @relation(fields: [websiteId], references: [id])
+  pages       Page[]
+
+  @@map("page_layouts")
+}
+
+model PageVersion {
+  id        String   @id @default(cuid())
+  pageId    String
+  version   Int
+  content   String
+  createdBy String?
+  createdAt DateTime @default(now())
+
+  page      Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@map("page_versions")
+}
+
+model PageSection {
+  id         String   @id @default(cuid())
+  pageId     String
+  type       String
+  title      String?
+  order      Int      @default(0)
+  visible    Boolean  @default(true)
+  settings   String?    // padding, margin, anchor, id, classes
+  styles     String?    // Background, border, shadow
+  createdBy  String?
+  updatedBy  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  page       Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  components SectionComponent[]
+  guestEditLinks GuestEditLink[]
+
+  @@map("page_sections")
+}
+
+model SectionComponent {
+  id         String   @id @default(cuid())
+  sectionId  String
+  parentId   String?  // For nested components (Grid -> Column -> Text)
+  type       String   // heading, text, image, button, etc.
+  order      Int      @default(0)
+  settings   String?    // Responsive settings (padding, margin, width)
+  content    String?    // Text content, image URL, button link
+  styles     String?    // Detailed styles (font, colors, etc.)
+  visible    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  section    PageSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  parent     SectionComponent? @relation("ComponentChildren", fields: [parentId], references: [id])
+  children   SectionComponent[] @relation("ComponentChildren")
+
+  @@map("section_components")
+}
+
+model Menu {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  websiteId String
+  name      String
+  type      String   @default("header") // header, footer, mobile, sidebar, mega
+  status    String   @default("active")
+  metadata  String?    // For mega menu config, sticky settings
+  createdBy String?
+  updatedBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  website   Website  @relation(fields: [websiteId], references: [id])
+  items     MenuItem[]
+
+  @@map("menus")
+}
+
+model MenuItem {
+  id         String   @id @default(cuid())
+  menuId     String
+  parentId   String?
+  label      String
+  url        String?
+  pageId     String?
+  target     String   @default("_self")
+  order      Int      @default(0)
+  enabled    Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  menu       Menu     @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  parent     MenuItem? @relation("MenuItemChildren", fields: [parentId], references: [id])
+  children   MenuItem[] @relation("MenuItemChildren")
+
+  @@map("menu_items")
+}
+
+model Form {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  websiteId    String
+  name         String
+  slug         String
+  submitAction String   @default("message")
+  submitMessage String?
+  redirectUrl  String?
+  status       String   @default("active")
+  createdBy    String?
+  updatedBy    String?
+  metadata     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+
+  website      Website  @relation(fields: [websiteId], references: [id])
+  fields       FormField[]
+  submissions  FormSubmission[]
+  notificationRules NotificationRule[]
+
+  @@unique([websiteId, slug])
+  @@map("forms")
+}
+
+model FormField {
+  id           String   @id @default(cuid())
+  formId       String
+  label        String
+  name         String
+  type         String
+  placeholder  String?
+  required     Boolean  @default(false)
+  options      String?
+  validation   String?
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  form         Form     @relation(fields: [formId], references: [id], onDelete: Cascade)
+
+  @@map("form_fields")
+}
+
+model FormSubmission {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  websiteId String?
+  formId    String
+  data      String
+  ip        String?
+  userAgent String?
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  form      Form     @relation(fields: [formId], references: [id])
+  lead      Lead?
+
+  @@map("form_submissions")
+}
+
+model Lead {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  websiteId    String
+  submissionId String?  @unique
+  name         String
+  email        String?
+  phone        String?
+  source       String?
+  status       String   @default("new")
+  assignedTo   String?
+  department   String?
+  priority     String   @default("medium")
+  createdBy    String?
+  updatedBy    String?
+  metadata     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+
+  website      Website  @relation(fields: [websiteId], references: [id])
+  submission   FormSubmission? @relation(fields: [submissionId], references: [id])
+  notes        LeadNote[]
+  assignedUser User?    @relation("LeadAssignee", fields: [assignedTo], references: [id])
+
+  @@map("leads")
+}
+
+model LeadNote {
+  id        String   @id @default(cuid())
+  leadId    String
+  note      String
+  type      String   @default("note")
+  createdBy String?
+  createdAt DateTime @default(now())
+
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@map("lead_notes")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  tenantId    String?
+  websiteId   String
+  name        String
+  slug        String
+  description String?
+  price       Decimal?
+  images      String?
+  status      String   @default("active")
+  createdBy   String?
+  updatedBy   String?
+  metadata    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  website     Website  @relation(fields: [websiteId], references: [id])
+
+  @@unique([websiteId, slug])
+  @@map("products")
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  tenantId    String?
+  websiteId   String
+  name        String
+  slug        String
+  description String?
+  icon        String?
+  images      String?
+  status      String   @default("active")
+  createdBy   String?
+  updatedBy   String?
+  metadata    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  website     Website  @relation(fields: [websiteId], references: [id])
+
+  @@unique([websiteId, slug])
+  @@map("services")
+}
+
+model Blog {
+  id          String   @id @default(cuid())
+  tenantId    String?
+  websiteId   String
+  title       String
+  slug        String
+  content     String?
+  excerpt     String?
+  coverImage  String?
+  status      String   @default("draft")
+  publishedAt DateTime?
+  createdBy   String?
+  updatedBy   String?
+  metadata    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  website     Website  @relation(fields: [websiteId], references: [id])
+
+  @@unique([websiteId, slug])
+  @@map("blogs")
+}
+
+model MediaAsset {
+  id         String   @id @default(cuid())
+  tenantId   String?
+  websiteId  String?
+  folder     String?
+  name       String
+  url        String
+  type       String
+  size       Int?
+  mimeType   String?
+  provider   String   @default("local")
+  publicId   String?
+  createdBy  String?
+  metadata   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  deletedAt  DateTime?
+
+  tenant     Tenant?  @relation(fields: [tenantId], references: [id])
+  website    Website? @relation(fields: [websiteId], references: [id])
+
+  @@map("media_assets")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  email        String   @unique
+  name         String
+  password     String
+  avatar       String?
+  roleId       String?
+  status       String   @default("active")
+  lastLoginAt  DateTime?
+  emailVerifiedAt DateTime?
+  createdBy    String?
+  updatedBy    String?
+  metadata     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+
+  tenant       Tenant?  @relation(fields: [tenantId], references: [id])
+  role         Role?    @relation(fields: [roleId], references: [id])
+  assignedLeads Lead[]  @relation("LeadAssignee")
+  activityLogs ActivityLog[]
+  auditLogs    AuditLog[]
+  sessions     UserSession[]
+
+  @@map("users")
+}
+
+model UserSession {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  ip        String?
+  userAgent String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_sessions")
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  tenantId    String?
+  name        String
+  slug        String
+  description String?
+  permissions String     @default("{}")
+  isSystem    Boolean  @default(false)
+  createdBy   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tenant      Tenant?  @relation(fields: [tenantId], references: [id])
+  users       User[]
+
+  @@unique([tenantId, slug])
+  @@map("roles")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  userId    String?
+  title     String
+  message   String
+  type      String   @default("info")
+  channel   String   @default("dashboard")
+  read      Boolean  @default(false)
+  data      String?
+  createdAt DateTime @default(now())
+
+  tenant    Tenant?  @relation(fields: [tenantId], references: [id])
+
+  @@map("notifications")
+}
+
+model NotificationRule {
+  id         String   @id @default(cuid())
+  tenantId   String?
+  websiteId  String?
+  formId     String?
+  event      String
+  channels   String     @default("[]")
+  recipients String     @default("[]")
+  template   String?
+  enabled    Boolean  @default(true)
+  createdBy  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  tenant     Tenant?  @relation(fields: [tenantId], references: [id])
+  website    Form?    @relation(fields: [formId], references: [id])
+
+  @@map("notification_rules")
+}
+
+model NotificationTemplate {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  name      String
+  event     String
+  channel   String
+  subject   String?
+  body      String
+  variables String?
+  createdBy String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant    Tenant?  @relation(fields: [tenantId], references: [id])
+
+  @@map("notification_templates")
+}
+
+model AnalyticsVisitor {
+  id        String   @id @default(cuid())
+  websiteId String
+  sessionId String?
+  ip        String?
+  country   String?
+  city      String?
+  browser   String?
+  device    String?
+  os        String?
+  referral  String?
+  createdAt DateTime @default(now())
+
+  website   Website  @relation(fields: [websiteId], references: [id])
+
+  @@map("analytics_visitors")
+}
+
+model AnalyticsSession {
+  id        String   @id @default(cuid())
+  websiteId String
+  visitorId String?
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+  pageViews Int      @default(0)
+  metadata  String?
+
+  website   Website  @relation(fields: [websiteId], references: [id])
+
+  @@map("analytics_sessions")
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  websiteId String
+  sessionId String?
+  event     String
+  page      String?
+  data      String?
+  createdAt DateTime @default(now())
+
+  website   Website  @relation(fields: [websiteId], references: [id])
+
+  @@map("analytics_events")
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  userId    String?
+  action    String
+  module    String?
+  entityId  String?
+  entityType String?
+  ip        String?
+  userAgent String?
+  metadata  String?
+  createdAt DateTime @default(now())
+
+  tenant    Tenant?  @relation(fields: [tenantId], references: [id])
+  user      User?    @relation(fields: [userId], references: [id])
+
+  @@map("activity_logs")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  tenantId   String?
+  userId     String?
+  action     String
+  module     String
+  entityId   String?
+  entityType String?
+  oldValue   String?
+  newValue   String?
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  tenant     Tenant?  @relation(fields: [tenantId], references: [id])
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
+
+model SeoSetting {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  websiteId    String?
+  pageId       String?
+  metaTitle    String?
+  metaDesc     String?
+  ogImage      String?
+  canonical    String?
+  robots       String?
+  schema       String?
+  sitemapEnabled Boolean @default(true)
+  createdBy    String?
+  updatedBy    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  website      Website? @relation(fields: [websiteId], references: [id])
+  page         Page?    @relation(fields: [pageId], references: [id])
+
+  @@map("seo_settings")
+}
+
+model RedirectRule {
+  id         String   @id @default(cuid())
+  tenantId   String?
+  websiteId  String
+  from       String
+  to         String
+  type       Int      @default(301)
+  enabled    Boolean  @default(true)
+  createdBy  String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  website    Website  @relation(fields: [websiteId], references: [id])
+
+  @@map("redirect_rules")
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  tenantId  String?
+  key       String
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tenant    Tenant?  @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, key])
+  @@map("settings")
+}
+
+model Job {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  websiteId    String
+  title        String
+  slug         String
+  type         String   @default("full-time")
+  department   String?
+  location     String?
+  description  String?
+  requirements String?
+  status       String   @default("active")
+  closingDate  DateTime?
+  createdBy    String?
+  updatedBy    String?
+  metadata     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+
+  website      Website  @relation(fields: [websiteId], references: [id])
+  applications JobApplication[]
+
+  @@unique([websiteId, slug])
+  @@map("jobs")
+}
+
+model JobApplication {
+  id          String   @id @default(cuid())
+  tenantId    String?
+  jobId       String
+  name        String
+  email       String
+  phone       String?
+  resumeUrl   String?
+  coverLetter String?
+  status      String   @default("applied")
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  job         Job      @relation(fields: [jobId], references: [id])
+
+  @@map("job_applications")
+}
+
+model GuestEditLink {
+  id            String    @id @default(cuid())
+  pageId        String    @map("page_id")
+  sectionId     String    @map("section_id")
+  token         String    @unique
+  allowedFields String    @map("allowed_fields") // JSON array of strings
+  expiresAt     DateTime? @map("expires_at")
+  isActive      Boolean   @default(true) @map("is_active")
+  saveMode      String    @default("draft") @map("save_mode") // draft | direct
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  page          Page        @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  section       PageSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  submissions   SectionContent[]
+
+  @@map("guest_edit_links")
+}
+
+model SectionContent {
+  id              String   @id @default(cuid())
+  guestEditLinkId String   @map("guest_edit_link_id")
+  pageId          String   @map("page_id")
+  sectionId       String   @map("section_key") // maps to section_key in their idea
+  title           String?  // heading
+  subtitle        String?  // subheading
+  description     String?  // description
+  image           String?  // image
+  buttonText      String?  @map("button_text") // button text
+  status          String   @default("draft") // draft | approved
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  guestLink       GuestEditLink @relation(fields: [guestEditLinkId], references: [id], onDelete: Cascade)
+
+  @@map("section_contents")
+}
