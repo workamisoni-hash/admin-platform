@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import DynamicForm from "@/components/renderer/DynamicForm";
+import LeonsCustomSubpage from "@/components/renderer/LeonsCustomSubpage";
 
 interface Props {
   params: Promise<{ websiteSlug: string; slug: string }>;
@@ -14,6 +15,43 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     where: { slug: websiteSlug, status: "active", deletedAt: null },
   });
   if (!website) return { title: "Not Found" };
+
+  if (websiteSlug === "leons-integration") {
+    const lastPart = slug;
+    let title = lastPart
+      .split("-")
+      .map(word => {
+        if (word === "bldc") return "BLDC";
+        if (word === "mppt") return "MPPT";
+        if (word === "iot") return "IoT";
+        if (word === "iiot") return "IIoT";
+        if (word === "gsm") return "GSM";
+        if (word === "gps") return "GPS";
+        if (word === "wifi") return "Wi-Fi";
+        if (word === "rms") return "RMS";
+        if (word === "pcb") return "PCB";
+        if (word === "ev") return "EV";
+        if (word.startsWith("1t") || word.startsWith("1n") || word.startsWith("1r") || word === "esp8266" || word === "esp32" || word === "sim800c" || word === "sim868" || word === "gsm206c" || word === "l208c") {
+          return word.toUpperCase();
+        }
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      })
+      .join(" ");
+
+    if (title === "Single Phase Meter") title = "Single Phase Energy Meter (1-Ø)";
+    if (title === "Three Phase Meter") title = "Three Phase Energy Meter (3-Ø)";
+    if (title === "Panel Printer") title = "2\" Panel Mount Thermal Printer";
+    if (title === "Bluetooth Printer") title = "2\" Bluetooth Thermal Printer";
+    if (title === "Lync L208c") title = "Lync L208C Module";
+    if (title === "Gsm Gsm206c") title = "GSM-206C Module";
+    if (title === "Gsm Sim868") title = "SIM868 Module";
+    if (title === "Gsm Sim800c") title = "SIM800C Module";
+
+    return {
+      title: `${title} — ${website.name}`,
+      description: `Inquire about Leon's Integrations custom product: ${title}.`,
+    };
+  }
 
   const product = await prisma.product.findFirst({
     where: { websiteId: website.id, slug, status: "active", deletedAt: null },
@@ -34,6 +72,10 @@ export default async function ProductDetailPage({ params }: Props) {
   });
 
   if (!website) notFound();
+
+  if (websiteSlug === "leons-integration") {
+    return <LeonsCustomSubpage slug={`products/${slug}`} />;
+  }
 
   const product = await prisma.product.findFirst({
     where: { websiteId: website.id, slug, status: "active", deletedAt: null },

@@ -1078,3 +1078,29 @@ html {
 .crudex-topbar-link:hover {
   color: #f9580e !important;
 }
+
+/* Leon's Integration Custom Home Page Styles */
+.leons-module-item {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.leons-module-item:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.leons-module-item:hover .circle-icon-wrap {
+  border-color: #113e79 !important;
+  box-shadow: 0 12px 24px rgba(26,115,232,0.18) !important;
+}
+
+.leons-module-item:hover span {
+  color: #1a73e8 !important;
+}
+
+.blueprint-box {
+  transition: box-shadow 0.3s ease;
+}
+
+.blueprint-box:hover {
+  box-shadow: 0 12px 30px rgba(26,115,232,0.1) !important;
+}

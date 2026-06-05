@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+import LeonsCustomSubpage from "@/components/renderer/LeonsCustomSubpage";
 
 interface Props {
   params: Promise<{ websiteSlug: string }>;
@@ -27,6 +28,10 @@ export default async function ProductsListPage({ params }: Props) {
   });
 
   if (!website) notFound();
+
+  if (websiteSlug === "leons-integration") {
+    return <LeonsCustomSubpage slug="products" />;
+  }
 
   const products = await prisma.product.findMany({
     where: { websiteId: website.id, status: "active", deletedAt: null },

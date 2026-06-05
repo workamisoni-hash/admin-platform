@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import SectionRenderer from "@/components/renderer/SectionRenderer";
 import type { Metadata } from "next";
+import LeonsCustomHomepage from "@/components/renderer/LeonsCustomHomepage";
 
 interface Props {
   params: Promise<{ websiteSlug: string }>;
@@ -29,6 +30,15 @@ export default async function SiteHomePage({ params }: Props) {
   });
 
   if (!website) notFound();
+
+  if (websiteSlug === "leons-integration") {
+    // Track page view
+    prisma.analyticsEvent.create({
+      data: { websiteId: website.id, event: "page_view", page: "/" },
+    }).catch(() => {});
+
+    return <LeonsCustomHomepage />;
+  }
 
   const page = await prisma.page.findFirst({
     where: {

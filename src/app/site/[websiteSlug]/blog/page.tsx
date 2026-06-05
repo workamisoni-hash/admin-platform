@@ -28,7 +28,7 @@ export default async function BlogListPage({ params, searchParams }: Props) {
   if (!website) notFound();
 
   const skip = (page - 1) * limit;
-  const [blogs, total] = await Promise.all([
+  let [dbBlogs, total] = await Promise.all([
     prisma.blog.findMany({
       where: { websiteId: website.id, status: "published", deletedAt: null },
       orderBy: { publishedAt: "desc" },
@@ -38,6 +38,41 @@ export default async function BlogListPage({ params, searchParams }: Props) {
     }),
     prisma.blog.count({ where: { websiteId: website.id, status: "published", deletedAt: null } }),
   ]);
+
+  const MOCK_BLOGS = [
+    {
+      id: "mock-1",
+      title: "The Future of Industrial Automation: IoT & IIoT Integration",
+      slug: "future-of-industrial-automation-iot-iiot",
+      excerpt: "Explore how integrating smart IoT sensors and microcontrollers with legacy PLC systems is driving efficiency and visibility across modern factory floors.",
+      coverImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80",
+      publishedAt: new Date("2026-06-01T00:00:00.000Z")
+    },
+    {
+      id: "mock-2",
+      title: "Critical Design Principles for Multi-Layer High-Frequency PCBs",
+      slug: "critical-design-principles-multilayer-pcb",
+      excerpt: "From trace routing impedance control to proper power/ground stackup planning, learn the essential rules our engineers use to ensure high signal integrity.",
+      coverImage: "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=600&auto=format&fit=crop&q=80",
+      publishedAt: new Date("2026-05-15T00:00:00.000Z")
+    },
+    {
+      id: "mock-3",
+      title: "Transitioning from Prototype to NPI: A Sourcing Checklist",
+      slug: "transitioning-prototype-to-npi-checklist",
+      excerpt: "A complete checklist for smooth New Product Introduction, covering component stencil tolerances, BOM scrubbing for obsolescence, and testing fixture designs.",
+      coverImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&auto=format&fit=crop&q=80",
+      publishedAt: new Date("2026-04-28T00:00:00.000Z")
+    }
+  ];
+
+  let blogs = dbBlogs;
+  if (websiteSlug === "leons-integration") {
+    const existingSlugs = new Set(blogs.map(b => b.slug));
+    const mocksToAdd = MOCK_BLOGS.filter(mb => !existingSlugs.has(mb.slug));
+    blogs = [...blogs, ...mocksToAdd];
+    total = total + mocksToAdd.length;
+  }
 
   const totalPages = Math.ceil(total / limit);
 

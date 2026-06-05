@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import SectionRenderer from "@/components/renderer/SectionRenderer";
 import type { Metadata } from "next";
+import LeonsCustomSubpage from "@/components/renderer/LeonsCustomSubpage";
 
 interface Props {
   params: Promise<{ websiteSlug: string; pageSlug: string[] }>;
@@ -15,6 +16,59 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     where: { slug: websiteSlug, status: "active", deletedAt: null },
   });
   if (!website) return { title: "Not Found" };
+
+  const customSlugs = [
+    "about",
+    "services",
+    "pcb-design",
+    "electronic-manufacturing",
+    "design-engineering",
+    "rapid-prototyping",
+    "new-product-introduction",
+    "value-engineering",
+    "supply-chain-management",
+    "industrial-automation",
+    "product-design",
+    "contact",
+    "customization",
+    "refund-policy",
+    "shipping-policy"
+  ];
+
+  const isCustom = customSlugs.includes(slug) || slug.startsWith("products/") || slug.startsWith("industries/");
+
+  if (websiteSlug === "leons-integration" && isCustom) {
+    const titleMap: Record<string, string> = {
+      "about": "About Us",
+      "services": "Services & Capabilities",
+      "pcb-design": "PCB Design & Layout Services",
+      "electronic-manufacturing": "Electronic Manufacturing",
+      "design-engineering": "Design & Engineering",
+      "rapid-prototyping": "Rapid Prototyping",
+      "new-product-introduction": "New Product Introduction",
+      "value-engineering": "Value Engineering",
+      "supply-chain-management": "Supply Chain Management",
+      "industrial-automation": "Industrial Automation",
+      "product-design": "Product Design",
+      "contact": "Contact Us",
+      "customization": "Need Customization",
+      "refund-policy": "Refund Policy",
+      "shipping-policy": "Shipping Policy"
+    };
+    
+    let title = titleMap[slug];
+    if (!title) {
+      const lastPart = slug.split("/").pop() ?? "";
+      title = lastPart
+        .split("-")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+    }
+    return {
+      title: title ?? "Services",
+      description: "Leon's Integrations custom subpage services.",
+    };
+  }
 
   const page = await prisma.page.findFirst({
     where: { websiteId: website.id, slug, status: "published", deletedAt: null },
@@ -39,6 +93,35 @@ export default async function SitePage({ params }: Props) {
   });
 
   if (!website) notFound();
+
+  const customSlugs = [
+    "about",
+    "services",
+    "pcb-design",
+    "electronic-manufacturing",
+    "design-engineering",
+    "rapid-prototyping",
+    "new-product-introduction",
+    "value-engineering",
+    "supply-chain-management",
+    "industrial-automation",
+    "product-design",
+    "contact",
+    "customization",
+    "refund-policy",
+    "shipping-policy"
+  ];
+
+  const isCustom = customSlugs.includes(slug) || slug.startsWith("products/") || slug.startsWith("industries/");
+
+  if (websiteSlug === "leons-integration" && isCustom) {
+    // Track page view
+    prisma.analyticsEvent.create({
+      data: { websiteId: website.id, event: "page_view", page: `/${slug}` },
+    }).catch(() => {});
+
+    return <LeonsCustomSubpage slug={slug} />;
+  }
 
   // Check redirect rules first
   const redirect = await prisma.redirectRule.findFirst({

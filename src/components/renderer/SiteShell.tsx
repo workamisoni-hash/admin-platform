@@ -7,6 +7,138 @@ import Link from "next/link";
 import "@/styles/site-premium.css";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
+// LeonsLogo component removed - using brand PNG image instead
+
+const leonsHeaderMenuItems = [
+  { id: "li-home", label: "Home", url: "/site/leons-integration" },
+  {
+    id: "li-products-solutions",
+    label: "Products & Solutions",
+    url: "#",
+    isMega: true,
+    children: [
+      {
+        id: "lic-control-cards",
+        label: "Control Cards",
+        children: [
+          { id: "lip-bldc-fan", label: "BLDC Ceiling Fan Driver Card", url: "/site/leons-integration/products/bldc-fan-driver" },
+          { id: "lip-fluid-dispenser", label: "Fluid Dispenser Control Card", url: "/site/leons-integration/products/fluid-dispenser-control" },
+          { id: "lip-mppt-charge", label: "MPPT Charge Controller", url: "/site/leons-integration/products/mppt-charge-controller" }
+        ]
+      },
+      {
+        id: "lic-smart-energy",
+        label: "Smart Energy",
+        children: [
+          { id: "lip-single-phase", label: "Single Phase Energy Meter (1-Ø)", url: "/site/leons-integration/products/single-phase-meter" },
+          { id: "lip-three-phase", label: "Three Phase Energy Meter (3-Ø)", url: "/site/leons-integration/products/three-phase-meter" }
+        ]
+      },
+      {
+        id: "lic-iot-modules",
+        label: "IoT & IIoT Modules",
+        children: [
+          {
+            id: "lic-sub-bluetooth",
+            label: "Bluetooth Modules",
+            children: [
+              { id: "lip-1t01", label: "1T01", url: "/site/leons-integration/products/bluetooth-1t01" },
+              { id: "lip-1t02", label: "1T02", url: "/site/leons-integration/products/bluetooth-1t02" },
+              { id: "lip-1n01", label: "1N01", url: "/site/leons-integration/products/bluetooth-1n01" },
+              { id: "lip-1t06", label: "1T06", url: "/site/leons-integration/products/bluetooth-1t06" },
+              { id: "lip-1t07", label: "1T07", url: "/site/leons-integration/products/bluetooth-1t07" },
+              { id: "lip-1t08", label: "1T08", url: "/site/leons-integration/products/bluetooth-1t08" },
+              { id: "lip-1r01", label: "1R01", url: "/site/leons-integration/products/bluetooth-1r01" }
+            ]
+          },
+          {
+            id: "lic-sub-gsm",
+            label: "GSM / GPS Modules",
+            children: [
+              { id: "lip-sim800c", label: "SIM800C Module", url: "/site/leons-integration/products/gsm-sim800c" },
+              { id: "lip-sim868", label: "SIM868 Module", url: "/site/leons-integration/products/gsm-sim868" },
+              { id: "lip-gsm206c", label: "GSM-206C Module", url: "/site/leons-integration/products/gsm-gsm206c" },
+              { id: "lip-lync-l208c", label: "Lync L208C Module", url: "/site/leons-integration/products/gsm-lync-l208c" }
+            ]
+          },
+          {
+            id: "lic-sub-wifi",
+            label: "Wi-Fi Modules",
+            children: [
+              { id: "lip-smwt1e", label: "SMWT-1E", url: "/site/leons-integration/products/wifi-smwt-1e" },
+              { id: "lip-esp8266", label: "ESP8266", url: "/site/leons-integration/products/wifi-esp8266" },
+              { id: "lip-esp32", label: "ESP32", url: "/site/leons-integration/products/wifi-esp32" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "lic-renewable-solutions",
+        label: "Renewable Energy Solutions",
+        children: [
+          { id: "lip-solar-systems", label: "Solar Energy Systems", url: "/site/leons-integration/products/solar-systems" },
+          { id: "lip-mppt-ctrl", label: "MPPT Controllers", url: "/site/leons-integration/products/mppt-controllers" },
+          { id: "lip-smart-monitoring", label: "Smart Energy Monitoring", url: "/site/leons-integration/products/smart-monitoring" },
+          { id: "lip-renewable-auto", label: "Renewable Energy Automation", url: "/site/leons-integration/products/renewable-automation" }
+        ]
+      },
+      {
+        id: "lic-lighting-solutions",
+        label: "Lighting Solutions",
+        children: [
+          { id: "lip-smart-lighting", label: "Smart Lighting Controllers", url: "/site/leons-integration/products/smart-lighting" },
+          { id: "lip-industrial-lighting", label: "Industrial Lighting Solutions", url: "/site/leons-integration/products/industrial-lighting" },
+          { id: "lip-energy-eff-lighting", label: "Energy Efficient Lighting Systems", url: "/site/leons-integration/products/energy-efficient-lighting" }
+        ]
+      },
+      {
+        id: "lic-thermal-printing",
+        label: "Thermal Printing Solutions",
+        children: [
+          { id: "lip-bluetooth-printer", label: "2\" Bluetooth Thermal Printer", url: "/site/leons-integration/products/bluetooth-printer" },
+          { id: "lip-panel-printer", label: "2\" Panel Mount Thermal Printer", url: "/site/leons-integration/products/panel-mount-printer" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "li-industries",
+    label: "Industries We Serve",
+    url: "#",
+    children: [
+      { id: "lii-1", label: "Fuel Dispensing & Petroleum", url: "/site/leons-integration/industries/fuel-dispensing-petroleum" },
+      { id: "lii-2", label: "Renewable Energy", url: "/site/leons-integration/industries/renewable-energy" },
+      { id: "lii-3", label: "Smart Metering", url: "/site/leons-integration/industries/smart-metering" },
+      { id: "lii-4", label: "Industrial Automation", url: "/site/leons-integration/industries/industrial-automation" },
+      { id: "lii-5", label: "Banking & Financial Inclusion", url: "/site/leons-integration/industries/banking-financial-inclusion" },
+      { id: "lii-6", label: "Retail Automation", url: "/site/leons-integration/industries/retail-automation" },
+      { id: "lii-7", label: "Dairy Automation", url: "/site/leons-integration/industries/dairy-automation" },
+      { id: "lii-8", label: "Smart Cities & IoT", url: "/site/leons-integration/industries/smart-cities-iot" },
+      { id: "lii-9", label: "Manufacturing Industries", url: "/site/leons-integration/industries/manufacturing" },
+      { id: "lii-10", label: "EV Charging Infrastructure", url: "/site/leons-integration/industries/ev-charging" }
+    ]
+  },
+  {
+    id: "li-core-services",
+    label: "Core Services",
+    url: "#",
+    children: [
+      { id: "lis-1", label: "PCB Design", url: "/site/leons-integration/pcb-design" },
+      { id: "lis-2", label: "Electronic Manufacturing", url: "/site/leons-integration/electronic-manufacturing" },
+      { id: "lis-3", label: "Design & Engineering", url: "/site/leons-integration/design-engineering" },
+      { id: "lis-4", label: "Rapid Prototyping", url: "/site/leons-integration/rapid-prototyping" },
+      { id: "lis-5", label: "New Product Introduction (NPI)", url: "/site/leons-integration/new-product-introduction" },
+      { id: "lis-6", label: "Value Engineering", url: "/site/leons-integration/value-engineering" },
+      { id: "lis-7", label: "Supply Chain Management", url: "/site/leons-integration/supply-chain-management" },
+      { id: "lis-8", label: "Industrial Automation", url: "/site/leons-integration/industrial-automation" },
+      { id: "lis-9", label: "Product Design", url: "/site/leons-integration/product-design" }
+    ]
+  },
+  { id: "li-about", label: "About", url: "/site/leons-integration/about" },
+  { id: "li-blog", label: "Blog", url: "/site/leons-integration/blog" },
+  { id: "li-contact", label: "Contact", url: "/site/leons-integration/contact" },
+];
+
 interface SiteShellProps {
   website: { id: string; name: string; slug: string; theme?: string };
   branding: WebsiteBranding | null;
@@ -75,13 +207,15 @@ export default function SiteShell({ website, branding, menus, children }: SiteSh
 
   const isHomepage = pathname === `/site/${website.slug}` || pathname === `/site/${website.slug}/`;
 
-  const isHeaderTransparent = isHomepage && website.slug !== "crudex-controls";
+  const isHeaderTransparent = isHomepage && website.slug !== "crudex-controls" && website.slug !== "leons-integration";
 
-  const isHeaderDark = isDarkColor(branding?.headerBg ?? "#ffffff");
+  const isHeaderDark = website.slug === "leons-integration" ? false : isDarkColor(branding?.headerBg ?? "#ffffff");
 
-  const activeHeaderTextColor = scrolled || !isHeaderTransparent
-    ? (isHeaderDark ? "#f8fafc" : "#1e293b")
-    : "#ffffff";
+  const activeHeaderTextColor = website.slug === "leons-integration"
+    ? "#1e293b"
+    : (scrolled || !isHeaderTransparent
+        ? (isHeaderDark ? "#f8fafc" : "#1e293b")
+        : "#ffffff");
 
   const activeHeaderHoverColor = website.slug === "crudex-controls" ? "#f9580e" : accent;
 
@@ -220,13 +354,15 @@ export default function SiteShell({ website, branding, menus, children }: SiteSh
       {/* ── HEADER ── */}
       <header style={{
         position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000,
-        background: scrolled || !isHeaderTransparent
-          ? (branding?.headerBg ?? "#ffffff")
-          : "transparent",
-        borderBottom: scrolled || !isHeaderTransparent ? "1px solid rgba(0,0,0,0.08)" : "1px solid transparent",
-        boxShadow: scrolled || !isHeaderTransparent ? "0 4px 20px rgba(0,0,0,0.08)" : "none",
+        background: website.slug === "leons-integration"
+          ? "#ffffff"
+          : (scrolled || !isHeaderTransparent
+              ? (branding?.headerBg ?? "#ffffff")
+              : "transparent"),
+        borderBottom: website.slug === "leons-integration" || scrolled || !isHeaderTransparent ? "1px solid rgba(0,0,0,0.08)" : "1px solid transparent",
+        boxShadow: website.slug === "leons-integration" || scrolled || !isHeaderTransparent ? "0 4px 20px rgba(0,0,0,0.08)" : "none",
         transition: "all 0.35s ease",
-        backdropFilter: scrolled || !isHeaderTransparent ? "blur(12px)" : "none",
+        backdropFilter: website.slug === "leons-integration" || scrolled || !isHeaderTransparent ? "blur(12px)" : "none",
       }}>
         {/* Top Bar for contact details & quick links */}
         {website.slug === "crudex-controls" && (
@@ -278,8 +414,10 @@ export default function SiteShell({ website, branding, menus, children }: SiteSh
                   }
                 }
               }}>
-              {branding?.logoUrl
-                ? <img src={branding.logoUrl} alt={branding.logoAlt ?? website.name}
+              {website.slug === "leons-integration" ? (
+                <img src="/leons-logo.png" alt="LEONS' Integrations" style={{ height: scrolled ? 36 : 42, maxWidth: 180, objectFit: "contain", transition: "all 0.35s ease" }} />
+              ) : branding?.logoUrl ? (
+                <img src={branding.logoUrl} alt={branding.logoAlt ?? website.name}
                     style={{
                       height: scrolled ? 36 : 42,
                       maxWidth: 180,
@@ -287,25 +425,30 @@ export default function SiteShell({ website, branding, menus, children }: SiteSh
                       transition: "all 0.35s ease",
                       filter: (!scrolled && isHomepage && isHeaderDark) ? "brightness(0) invert(1)" : "none"
                     }} />
-                : <span style={{ fontFamily: `var(--sf)`, fontWeight: 800, fontSize: 22, color: "var(--hlc)", letterSpacing: -0.5, transition: "color 0.35s" }}>
+              ) : (
+                <span style={{ fontFamily: `var(--sf)`, fontWeight: 800, fontSize: 22, color: "var(--hlc)", letterSpacing: -0.5, transition: "color 0.35s" }}>
                     {website.name}
-                  </span>}
+                  </span>
+              )}
             </Link>
 
             {/* Desktop Nav */}
             <nav style={{ display: "flex", alignItems: "center", gap: 4 }} className="d-none d-lg-flex">
-              {(headerMenu?.items ?? []).map((item) => (
-                <DesktopNavItem key={item.id} item={item} websiteSlug={website.slug} primary={primary} accent={accent} />
+              {(website.slug === "leons-integration" ? leonsHeaderMenuItems : (headerMenu?.items ?? [])).map((item) => (
+                <DesktopNavItem key={item.id} item={item as any} websiteSlug={website.slug} primary={primary} accent={accent} />
               ))}
             </nav>
 
             {/* CTA + Hamburger */}
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <Link href={`/site/${website.slug}/contact`}
-                className="d-none d-lg-inline-block header-btn"
-                style={{ fontSize: 13 }}>
-                Get In Touch
-              </Link>
+            <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+              {website.slug !== "leons-integration" && (
+                <Link href={`/site/${website.slug}/contact`}
+                  className="d-none d-lg-inline-block header-btn"
+                  style={{ fontSize: 13 }}>
+                  Get In Touch
+                </Link>
+              )}
+              
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className="d-lg-none"
@@ -344,20 +487,22 @@ export default function SiteShell({ website, branding, menus, children }: SiteSh
           <button onClick={() => setMobileOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 22, color: primary }}>✕</button>
         </div>
         <nav style={{ padding: "16px 0" }}>
-          {(headerMenu?.items ?? []).map((item) => (
-            <MobileNavItem key={item.id} item={item} websiteSlug={website.slug} primary={primary}
+          {(website.slug === "leons-integration" ? leonsHeaderMenuItems : (headerMenu?.items ?? [])).map((item) => (
+            <MobileNavItem key={item.id} item={item as any} websiteSlug={website.slug} primary={primary}
               expanded={mobileExpanded === item.id}
               onToggle={() => setMobileExpanded(mobileExpanded === item.id ? null : item.id)}
               onClose={() => setMobileOpen(false)} />
           ))}
         </nav>
-        <div style={{ padding: "16px 24px", borderTop: "1px solid #f0f0f0" }}>
-          <Link href={`/site/${website.slug}/contact`} className="site-btn-primary"
-            style={{ width: "100%", textAlign: "center", display: "block" }}
-            onClick={() => setMobileOpen(false)}>
-            Get In Touch
-          </Link>
-        </div>
+        {website.slug !== "leons-integration" && (
+          <div style={{ padding: "16px 24px", borderTop: "1px solid #f0f0f0" }}>
+            <Link href={`/site/${website.slug}/contact`} className="site-btn-primary"
+              style={{ width: "100%", textAlign: "center", display: "block" }}
+              onClick={() => setMobileOpen(false)}>
+              Get In Touch
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* ── MAIN CONTENT ── */}
@@ -413,6 +558,36 @@ export default function SiteShell({ website, branding, menus, children }: SiteSh
   );
 }
 
+function MegaMenuLink({ child, primary }: { child: any; primary: string }) {
+  return (
+    <Link
+      href={child.url ?? "#"}
+      style={{
+        display: "block",
+        padding: "6px 8px",
+        fontSize: "13px",
+        color: "#475569",
+        textDecoration: "none",
+        borderRadius: "6px",
+        transition: "all 0.2s",
+        textAlign: "left",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = "#f0f7ff";
+        e.currentTarget.style.color = primary;
+        e.currentTarget.style.paddingLeft = "12px";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.background = "transparent";
+        e.currentTarget.style.color = "#475569";
+        e.currentTarget.style.paddingLeft = "8px";
+      }}
+    >
+      {child.label}
+    </Link>
+  );
+}
+
 // ── Desktop Nav Item with Mega Dropdown ──────────────────────────────────────
 
 function DesktopNavItem({ item, websiteSlug, primary, accent }: { item: MenuItem; websiteSlug: string; primary: string; accent: string }) {
@@ -420,9 +595,10 @@ function DesktopNavItem({ item, websiteSlug, primary, accent }: { item: MenuItem
   const ref = useRef<HTMLDivElement>(null);
   const href = item.url ?? `/site/${websiteSlug}/${item.pageId ?? ""}`;
   const hasChildren = item.children && item.children.length > 0;
+  const isMega = (item as any).isMega || item.id === "li-products-solutions";
 
   return (
-    <div ref={ref} style={{ position: "relative" }}
+    <div ref={ref} style={{ position: isMega ? "static" : "relative" }}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}>
       <Link href={hasChildren ? "#" : href}
@@ -453,6 +629,8 @@ function DesktopNavItem({ item, websiteSlug, primary, accent }: { item: MenuItem
         }}
         onMouseEnter={(e) => (e.currentTarget.style.color = "var(--hlhc)")}
         onMouseLeave={(e) => (e.currentTarget.style.color = "var(--hlc)")}>
+        {item.label === "Home" && websiteSlug !== "leons-integration" && <span className="fas fa-home me-1" style={{ fontSize: "14px" }} />}
+        {item.label === "Login" && websiteSlug !== "leons-integration" && <span className="fas fa-user me-1" style={{ fontSize: "14px" }} />}
         {item.label}
         {hasChildren && (
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"
@@ -463,20 +641,253 @@ function DesktopNavItem({ item, websiteSlug, primary, accent }: { item: MenuItem
       </Link>
 
       {hasChildren && open && (
-        <div className="premium-dropdown">
-          {item.children!.map((child) => (
-            <Link key={child.id}
-              href={child.url ?? `/site/${websiteSlug}/${child.pageId ?? ""}`}
-              target={child.target ?? "_self"}
-              style={{
-                display: "flex", alignItems: "center", gap: 10,
-                padding: "10px 20px", textDecoration: "none",
-                color: "#374151", fontSize: 14, fontWeight: 500,
-                transition: "all 0.15s",
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "#f8f9ff"; e.currentTarget.style.color = primary; e.currentTarget.style.paddingLeft = "24px"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#374151"; e.currentTarget.style.paddingLeft = "20px"; }}>
-              {child.label}
+        isMega ? (
+          <div className="mega-dropdown" style={{
+            position: "absolute",
+            top: "calc(100% + 1px)",
+            left: "50%",
+            transform: "translateX(-50%)",
+            background: "#ffffff",
+            borderRadius: "16px",
+            padding: "24px",
+            boxShadow: "0 20px 48px rgba(0,0,0,0.12)",
+            border: "1px solid rgba(0,0,0,0.08)",
+            width: "1000px",
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "24px",
+            zIndex: 1000,
+            animation: "dropdownFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards"
+          }}>
+            {/* Column 1: Control Cards & Smart Energy */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "20px", textAlign: "left" }}>
+              <div>
+                <h6 style={{ fontSize: "13px", fontWeight: "800", color: "#1b4d8c", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "8px", borderBottom: "2px solid #f0f4f8", paddingBottom: "6px" }}>Control Cards</h6>
+                <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  {item.children?.find(c => c.id === "lic-control-cards")?.children?.map((child: any) => (
+                    <MegaMenuLink key={child.id} child={child} primary={primary} />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h6 style={{ fontSize: "13px", fontWeight: "800", color: "#1b4d8c", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "8px", borderBottom: "2px solid #f0f4f8", paddingBottom: "6px" }}>Smart Energy</h6>
+                <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  {item.children?.find(c => c.id === "lic-smart-energy")?.children?.map((child: any) => (
+                    <MegaMenuLink key={child.id} child={child} primary={primary} />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Column 2: IoT & IIoT Modules (Bluetooth, GSM, Wi-Fi) */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "20px", textAlign: "left" }}>
+              <div>
+                <h6 style={{ fontSize: "13px", fontWeight: "800", color: "#1b4d8c", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "8px", borderBottom: "2px solid #f0f4f8", paddingBottom: "6px" }}>IoT & IIoT Modules</h6>
+                <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                  {/* Bluetooth Modules */}
+                  <div>
+                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: "6px", paddingLeft: "8px" }}>
+                      Bluetooth Modules
+                    </span>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", paddingLeft: "8px" }}>
+                      {item.children?.find(c => c.id === "lic-iot-modules")?.children?.find((s: any) => s.id === "lic-sub-bluetooth")?.children?.map((child: any) => (
+                        <Link key={child.id} href={child.url!} style={{
+                          fontSize: "11px", fontWeight: "600", color: "#475569", background: "#f1f5f9", padding: "3px 8px", borderRadius: "4px", textDecoration: "none", transition: "all 0.2s"
+                        }} onMouseEnter={e => { e.currentTarget.style.background = "#1b4d8c"; e.currentTarget.style.color = "#ffffff"; }} onMouseLeave={e => { e.currentTarget.style.background = "#f1f5f9"; e.currentTarget.style.color = "#475569"; }}>
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* GSM / GPS Modules */}
+                  <div>
+                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: "4px", paddingLeft: "8px" }}>
+                      GSM / GPS Modules
+                    </span>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      {item.children?.find(c => c.id === "lic-iot-modules")?.children?.find((s: any) => s.id === "lic-sub-gsm")?.children?.map((child: any) => (
+                        <MegaMenuLink key={child.id} child={child} primary={primary} />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Wi-Fi Modules */}
+                  <div>
+                    <span style={{ fontSize: "11px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: "4px", paddingLeft: "8px" }}>
+                      Wi-Fi Modules
+                    </span>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      {item.children?.find(c => c.id === "lic-iot-modules")?.children?.find((s: any) => s.id === "lic-sub-wifi")?.children?.map((child: any) => (
+                        <MegaMenuLink key={child.id} child={child} primary={primary} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Column 3: Renewable Energy Solutions */}
+            <div style={{ textAlign: "left" }}>
+              <h6 style={{ fontSize: "13px", fontWeight: "800", color: "#1b4d8c", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "8px", borderBottom: "2px solid #f0f4f8", paddingBottom: "6px" }}>Renewable Energy Solutions</h6>
+              <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                {item.children?.find(c => c.id === "lic-renewable-solutions")?.children?.map((child: any) => (
+                  <MegaMenuLink key={child.id} child={child} primary={primary} />
+                ))}
+              </div>
+            </div>
+
+            {/* Column 4: Lighting & Thermal Printing Solutions */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "20px", textAlign: "left" }}>
+              <div>
+                <h6 style={{ fontSize: "13px", fontWeight: "800", color: "#1b4d8c", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "8px", borderBottom: "2px solid #f0f4f8", paddingBottom: "6px" }}>Lighting Solutions</h6>
+                <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  {item.children?.find(c => c.id === "lic-lighting-solutions")?.children?.map((child: any) => (
+                    <MegaMenuLink key={child.id} child={child} primary={primary} />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h6 style={{ fontSize: "13px", fontWeight: "800", color: "#1b4d8c", textTransform: "uppercase", letterSpacing: "1px", marginBottom: "8px", borderBottom: "2px solid #f0f4f8", paddingBottom: "6px" }}>Thermal Printing</h6>
+                <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  {item.children?.find(c => c.id === "lic-thermal-printing")?.children?.map((child: any) => (
+                    <MegaMenuLink key={child.id} child={child} primary={primary} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="premium-dropdown" style={{
+            position: "absolute",
+            top: "calc(100% + 4px)",
+            left: "50%",
+            transform: "translateX(-50%)",
+            background: "#fff",
+            borderRadius: "12px",
+            padding: "8px 0",
+            boxShadow: "0 10px 40px rgba(0,0,0,0.08)",
+            border: "1px solid rgba(0,0,0,0.05)",
+            minWidth: item.id === "li-industries" ? "260px" : "220px",
+            zIndex: 200,
+            transformOrigin: "top center",
+            animation: "dropdownFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards"
+          }}>
+            {item.children!.map((child) => (
+              <Link key={child.id}
+                href={child.url ?? `/site/${websiteSlug}/${child.pageId ?? ""}`}
+                target={child.target ?? "_self"}
+                style={{
+                  display: "flex", alignItems: "center", gap: 10,
+                  padding: "10px 20px", textDecoration: "none",
+                  color: "#374151", fontSize: 14, fontWeight: 500,
+                  transition: "all 0.15s",
+                  textAlign: "left"
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = "#f8f9ff"; e.currentTarget.style.color = primary; e.currentTarget.style.paddingLeft = "24px"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#374151"; e.currentTarget.style.paddingLeft = "20px"; }}>
+                {child.label}
+              </Link>
+            ))}
+          </div>
+        )
+      )}
+    </div>
+  );
+}
+
+// ── Mobile Sub Nav Items for Recursive Drawers ───────────────────────────────
+
+function MobileSubNavItem({ item, websiteSlug, primary, onClose }: {
+  item: any; websiteSlug: string; primary: string; onClose: () => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const href = item.url ?? "#";
+  const hasChildren = item.children && item.children.length > 0;
+
+  return (
+    <div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingLeft: "12px" }}>
+        <Link href={hasChildren ? "#" : href}
+          onClick={(e) => {
+            if (hasChildren) {
+              e.preventDefault();
+              setExpanded(!expanded);
+            } else {
+              onClose();
+            }
+          }}
+          style={{
+            flex: 1, display: "block", padding: "10px 24px",
+            fontWeight: 500, fontSize: "14px", color: "#374151",
+            textDecoration: "none",
+            textAlign: "left"
+          }}>
+          {item.label}
+        </Link>
+        {hasChildren && (
+          <button onClick={() => setExpanded(!expanded)} style={{ background: "none", border: "none", cursor: "pointer", padding: "10px 20px", color: "#888" }}>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"
+              style={{ transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>
+              <path d="M2 4l4 4 4-4" />
+            </svg>
+          </button>
+        )}
+      </div>
+      {hasChildren && expanded && (
+        <div style={{ background: "#f1f5f9", borderLeft: "3px solid #cbd5e1" }}>
+          {item.children!.map((subChild: any) => (
+            <MobileSubSubNavItem key={subChild.id} item={subChild} websiteSlug={websiteSlug} primary={primary} onClose={onClose} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MobileSubSubNavItem({ item, websiteSlug, primary, onClose }: {
+  item: any; websiteSlug: string; primary: string; onClose: () => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const href = item.url ?? "#";
+  const hasChildren = item.children && item.children.length > 0;
+
+  return (
+    <div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingLeft: "24px" }}>
+        <Link href={hasChildren ? "#" : href}
+          onClick={(e) => {
+            if (hasChildren) {
+              e.preventDefault();
+              setExpanded(!expanded);
+            } else {
+              onClose();
+            }
+          }}
+          style={{
+            flex: 1, display: "block", padding: "8px 24px",
+            fontWeight: 500, fontSize: "13px", color: "#475569",
+            textDecoration: "none",
+            textAlign: "left"
+          }}>
+          {item.label}
+        </Link>
+        {hasChildren && (
+          <button onClick={() => setExpanded(!expanded)} style={{ background: "none", border: "none", cursor: "pointer", padding: "8px 20px", color: "#aaa" }}>
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"
+              style={{ transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>
+              <path d="M2 4l4 4 4-4" />
+            </svg>
+          </button>
+        )}
+      </div>
+      {hasChildren && expanded && (
+        <div style={{ background: "#e2e8f0", paddingLeft: "36px", textAlign: "left" }}>
+          {item.children!.map((deepChild: any) => (
+            <Link key={deepChild.id} href={deepChild.url ?? "#"} onClick={onClose} style={{
+              display: "block", padding: "8px 24px", fontSize: "12px", color: "#64748b", textDecoration: "none"
+            }}>
+              {deepChild.label}
             </Link>
           ))}
         </div>
@@ -522,7 +933,10 @@ function MobileNavItem({ item, websiteSlug, primary, expanded, onToggle, onClose
             flex: 1, display: "block", padding: "12px 24px",
             fontWeight: 600, fontSize: 15, color: "#1a1a2e",
             textDecoration: "none",
+            textAlign: "left"
           }}>
+          {item.label === "Home" && websiteSlug !== "leons-integration" && <span className="fas fa-home me-1" style={{ fontSize: "14px" }} />}
+          {item.label === "Login" && websiteSlug !== "leons-integration" && <span className="fas fa-user me-1" style={{ fontSize: "14px" }} />}
           {item.label}
         </Link>
         {hasChildren && (
@@ -537,12 +951,7 @@ function MobileNavItem({ item, websiteSlug, primary, expanded, onToggle, onClose
       {hasChildren && expanded && (
         <div style={{ background: "#f8f9ff", borderTop: "1px solid #eee", borderBottom: "1px solid #eee" }}>
           {item.children!.map((child) => (
-            <Link key={child.id}
-              href={child.url ?? `/site/${websiteSlug}/${child.pageId ?? ""}`}
-              onClick={onClose}
-              style={{ display: "block", padding: "10px 36px", fontSize: 14, color: "#374151", textDecoration: "none", fontWeight: 500 }}>
-              {child.label}
-            </Link>
+            <MobileSubNavItem key={child.id} item={child} websiteSlug={websiteSlug} primary={primary} onClose={onClose} />
           ))}
         </div>
       )}
@@ -696,6 +1105,181 @@ function PremiumFooter({ website, branding, footerMenus, primary, accent }: {
             </div>
           </div>
         </div>
+      </footer>
+    );
+  }
+
+  if (website.slug === "leons-integration") {
+    return (
+      <footer style={{ background: "#ffffff", color: "#333333", borderTop: "1px solid #e2e8f0" }}>
+        {/* Social Media Bar */}
+        <div style={{ background: "#113e79", padding: "16px 24px" }}>
+          <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "16px" }}>
+            <span style={{ color: "#ffffff", fontWeight: "700", fontSize: "14px", letterSpacing: "1px" }}>
+              FOLLOW US ON SOCIAL MEDIA
+            </span>
+            <div style={{ display: "flex", gap: "12px" }}>
+              {/* FB */}
+              <a href="#" style={{ width: "32px", height: "32px", background: "#3b5998", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none", borderRadius: "3px", fontSize: "14px" }}>
+                <i className="fab fa-facebook-f" />
+              </a>
+              {/* Twitter */}
+              <a href="#" style={{ width: "32px", height: "32px", background: "#1da1f2", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none", borderRadius: "3px", fontSize: "14px" }}>
+                <i className="fab fa-twitter" />
+              </a>
+              {/* LinkedIn */}
+              <a href="#" style={{ width: "32px", height: "32px", background: "#0077b5", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none", borderRadius: "3px", fontSize: "14px" }}>
+                <i className="fab fa-linkedin-in" />
+              </a>
+              {/* Instagram */}
+              <a href="#" style={{ width: "32px", height: "32px", background: "#c13584", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none", borderRadius: "3px", fontSize: "14px" }}>
+                <i className="fab fa-instagram" />
+              </a>
+              {/* WhatsApp */}
+              <a href="#" style={{ width: "32px", height: "32px", background: "#25d366", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none", borderRadius: "3px", fontSize: "14px" }}>
+                <i className="fab fa-whatsapp" />
+              </a>
+              {/* Amazon */}
+              <a href="#" style={{ width: "32px", height: "32px", background: "#ff9900", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", textDecoration: "none", borderRadius: "3px", fontSize: "14px" }}>
+                <i className="fab fa-amazon" />
+              </a>
+              {/* Yellow Icon */}
+              <a href="#" style={{ width: "32px", height: "32px", background: "#ffcc00", display: "flex", alignItems: "center", justifyContent: "center", color: "#333", textDecoration: "none", borderRadius: "3px", fontSize: "14px" }}>
+                <i className="fas fa-bolt" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* White Footer Grid */}
+        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "48px 24px 32px", background: "#ffffff" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "32px" }}>
+            {/* About Company Column */}
+            <div>
+              <h6 style={{ color: "#113e79", fontWeight: "700", fontSize: "14px", borderLeft: "3px solid #113e79", paddingLeft: "8px", marginBottom: "16px", textTransform: "uppercase", fontFamily: "var(--sf)" }}>
+                About Company
+              </h6>
+              <div style={{ marginBottom: "20px" }}>
+                <img src="/leons-logo.png" alt="LEONS' Integrations" style={{ height: "42px", maxWidth: "180px", objectFit: "contain" }} />
+              </div>
+              <h6 style={{ color: "#113e79", fontWeight: "700", fontSize: "14px", borderLeft: "3px solid #113e79", paddingLeft: "8px", marginBottom: "12px", textTransform: "uppercase", fontFamily: "var(--sf)" }}>
+                Quick Links
+              </h6>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, textAlign: "left" }}>
+                <li style={{ marginBottom: "8px" }}>
+                  <Link href="/site/leons-integration/about" style={{ color: "#555555", textDecoration: "none", fontSize: "13px", transition: "color 0.2s" }} onMouseEnter={(e) => e.currentTarget.style.color = "#113e79"} onMouseLeave={(e) => e.currentTarget.style.color = "#555555"}>
+                    What Defines us? | Why Choose us?
+                  </Link>
+                </li>
+                <li style={{ marginBottom: "8px" }}>
+                  <Link href="/site/leons-integration/customization" style={{ color: "#555555", textDecoration: "none", fontSize: "13px", transition: "color 0.2s" }} onMouseEnter={(e) => e.currentTarget.style.color = "#113e79"} onMouseLeave={(e) => e.currentTarget.style.color = "#555555"}>
+                    Need Customization?
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Policies Column */}
+            <div>
+              <h6 style={{ color: "#113e79", fontWeight: "700", fontSize: "14px", borderLeft: "3px solid #113e79", paddingLeft: "8px", marginBottom: "16px", textTransform: "uppercase", fontFamily: "var(--sf)" }}>
+                Policies
+              </h6>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, textAlign: "left" }}>
+                {[
+                  ["Privacy Policy", "/site/leons-integration/privacy-policy"],
+                  ["Terms & Conditions", "/site/leons-integration/terms"],
+                  ["Refund Policy", "/site/leons-integration/refund-policy"],
+                  ["Shipping Policy", "/site/leons-integration/shipping-policy"]
+                ].map(([label, url]) => (
+                  <li key={label} style={{ marginBottom: "8px", display: "flex", alignItems: "center" }}>
+                    <span style={{ color: "#1a73e8", marginRight: "8px", fontSize: "10px" }}>›</span>
+                    <Link href={url} style={{ color: "#555555", textDecoration: "none", fontSize: "13px", transition: "color 0.2s" }} onMouseEnter={(e) => e.currentTarget.style.color = "#113e79"} onMouseLeave={(e) => e.currentTarget.style.color = "#555555"}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact Info Column */}
+            <div>
+              <h6 style={{ color: "#113e79", fontWeight: "700", fontSize: "14px", borderLeft: "3px solid #113e79", paddingLeft: "8px", marginBottom: "16px", textTransform: "uppercase", fontFamily: "var(--sf)" }}>
+                Contact Info
+              </h6>
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "13px", color: "#555555", textAlign: "left" }}>
+                <div style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
+                  <i className="fas fa-location-dot" style={{ color: "#1a73e8", marginTop: "4px" }} />
+                  <span>10 Desai Apt. , Opp Dev Commercial Centre, Vadodara-390021</span>
+                </div>
+                <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                  <i className="fas fa-phone" style={{ color: "#1a73e8" }} />
+                  <span>(+91)-8000718085</span>
+                </div>
+                <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                  <i className="fas fa-phone" style={{ color: "#1a73e8" }} />
+                  <span>(+91)-8000118085</span>
+                </div>
+                <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                  <i className="fas fa-envelope" style={{ color: "#1a73e8" }} />
+                  <a href="mailto:Inquiry@leons-group.com" style={{ color: "#555555", textDecoration: "none", transition: "color 0.2s" }} onMouseEnter={(e) => e.currentTarget.style.color = "#113e79"} onMouseLeave={(e) => e.currentTarget.style.color = "#555555"}>Inquiry@leons-group.com</a>
+                </div>
+              </div>
+            </div>
+
+            {/* Give Us a Visit Column */}
+            <div>
+              <h6 style={{ color: "#113e79", fontWeight: "700", fontSize: "14px", borderLeft: "3px solid #113e79", paddingLeft: "8px", marginBottom: "16px", textTransform: "uppercase", fontFamily: "var(--sf)" }}>
+                Give Us a Visit
+              </h6>
+              <div style={{ width: "100%", height: "130px", borderRadius: "4px", overflow: "hidden", border: "1px solid #ddd" }}>
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.0620156455893!2d73.14153627533588!3d22.313494242417004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc900598ce785%3A0xd11d2a0afe572349!2sLeons%20Integrations!5e0!3m2!1sen!2sin!4v1729593378558!5m2!1sen!2sin"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Dark Copyright Line */}
+        <div style={{ background: "#111111", padding: "16px 24px", textAlign: "center" }}>
+          <p style={{ margin: 0, fontSize: "12px", color: "#ffffff", opacity: 0.8 }}>
+            Copyright © 2026 Leons&apos; Integrations Private Limited
+          </p>
+        </div>
+
+        {/* Floating Chat Button */}
+        <button
+          style={{
+            position: "fixed",
+            bottom: "24px",
+            right: "24px",
+            width: "56px",
+            height: "56px",
+            borderRadius: "50%",
+            background: "#0078ff",
+            color: "#ffffff",
+            border: "none",
+            boxShadow: "0 4px 16px rgba(0,120,255,0.3)",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 9999,
+            transition: "all 0.2s"
+          }}
+          onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.08)"}
+          onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
+          onClick={() => alert("Chat support initiated")}
+        >
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
       </footer>
     );
   }
