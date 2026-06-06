@@ -1,0 +1,35 @@
+name: Deploy Admin Platform
+
+on:
+  push:
+    branches:
+      - leons-group-web
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Droplet
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DO_HOST }}
+          username: ${{ secrets.DO_USER }}
+          key: ${{ secrets.DO_SSH_KEY }}
+          port: ${{ secrets.DO_PORT }}
+          script: |
+            cd /var/www/admin-platform
+
+            git fetch origin
+            git reset --hard origin/leons-group-web
+
+            npm install
+
+            export NODE_OPTIONS="--max-old-space-size=2048"
+
+            npx prisma generate
+            npx prisma db push
+
+            npm run build
+
+            pm2 restart admin-platform
